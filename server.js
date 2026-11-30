@@ -67,7 +67,10 @@ const servidor = http.createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
     res.end('Página não encontrada')
 })
-
+if(require.main ===module)
+{
 servidor.listen(PORTA, () => {
     console.log(`Loja do Zé rodando em http://localhost:${PORTA}`)
 })
+}
+module.exports = (req, res) => servidor.emit("request",req,res)   
